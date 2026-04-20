@@ -678,7 +678,17 @@ if (reduced) {
   introName.textContent = 'Suhaan Thayyil';
   finishIntro();
 } else {
-  setTimeout(cycleOnce, 300);
+  // Preload all fonts in the pool before starting the cycle so the
+  // first playthrough shows the real typefaces, not fallback serif.
+  const fontLoadPromises = FONT_POOL.map(f =>
+    document.fonts.load(`700 64px "${f}"`).catch(() => {})
+  );
+  // Race against a 3s timeout so slow networks don't stall the intro forever.
+  const ready = Promise.race([
+    Promise.all(fontLoadPromises),
+    new Promise(r => setTimeout(r, 3000))
+  ]);
+  ready.then(() => setTimeout(cycleOnce, 200));
 }
 
 /* ——————————————————————————————————————

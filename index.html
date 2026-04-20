@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Suhaan Thayyil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Bodoni+Moda:wght@400;700;900&family=DM+Serif+Display&family=Fraunces:wght@400;700;900&family=Cormorant+Garamond:wght@400;700&family=Abril+Fatface&family=Libre+Caslon+Display&family=Italiana&family=Unna:wght@400;700&family=EB+Garamond:wght@400;700&family=Crimson+Pro:wght@400;700&family=Spectral:wght@400;700&family=Lora:wght@400;700&family=Merriweather:wght@400;700;900&family=Prata&family=Cardo:wght@400;700&family=Yeseva+One&family=Cinzel:wght@400;700;900&family=Marcellus&family=Bellefair&family=Space+Grotesk:wght@400;700&family=Archivo+Black&family=Bebas+Neue&family=Oswald:wght@400;700&family=Anton&family=Alfa+Slab+One&family=Righteous&family=Monoton&family=Rubik+Mono+One&family=Bungee&family=Black+Ops+One&family=Press+Start+2P&family=VT323&family=IBM+Plex+Mono:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Space+Mono:wght@400;700&family=Major+Mono+Display&family=DM+Mono&family=Fira+Code:wght@400;700&family=Courier+Prime:wght@400;700&family=Caveat:wght@400;700&family=Pacifico&family=Dancing+Script:wght@400;700&family=Sacramento&family=Great+Vibes&family=Shrikhand&family=Lobster&family=Permanent+Marker&family=Kalam:wght@400;700&family=Rozha+One&family=Tenor+Sans&family=Cormorant+SC:wght@400;700&family=Josefin+Sans:wght@400;700&family=Raleway:wght@100;400;700&family=Special+Elite&family=Syne:wght@400;700;900&family=Rubik:wght@400;700;900&family=Cabin:wght@400;700&family=Quicksand:wght@400;700&family=Nunito:wght@400;700;900&family=Karla:wght@400;700&family=Poppins:wght@400;700;900&family=Montserrat:wght@400;700;900&family=Exo+2:wght@400;700;900&family=Orbitron:wght@400;700;900&family=Audiowide&family=Zen+Dots&family=Faster+One&family=Nabla&family=Silkscreen:wght@400;700&family=Codystar:wght@400;700&family=Bungee+Shade&family=Bungee+Outline&family=Ultra&family=Grechen+Fuemen&family=Homemade+Apple&family=Indie+Flower&family=Satisfy&family=Parisienne&family=Tangerine:wght@400;700&family=Rouge+Script&family=Playball&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f1dc;        /* whitish-yellow */
+    --bg-2: #f1ead0;
+    --ink: #0a0a0a;
+    --gray: #8a857a;
+    --gray-2: #b6b0a0;
+    --line: rgba(10,10,10,.12);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: "Fraunces", "Playfair Display", Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ——— subtle paper grain ——— */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(rgba(10,10,10,0.035) 1px, transparent 1px),
+      radial-gradient(rgba(10,10,10,0.02) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 1px 2px;
+    mix-blend-mode: multiply;
+    opacity: .6;
+  }
+
+  /* ——— top fixed header (hidden until intro done) ——— */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    padding: 14px 36px 12px;
+    display: flex; justify-content: center; align-items: center;
+    background: linear-gradient(to bottom, var(--bg) 60%, rgba(246,241,220,0));
+    opacity: 0; transform: translateY(-16px);
+    transition: opacity .9s ease, transform .9s ease;
+    pointer-events: none;
+  }
+  .topbar.shown { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .topbar .name {
+    font-family: "Cormorant Garamond", "EB Garamond", serif;
+    font-weight: 300;
+    font-size: 32px;
+    letter-spacing: 0.005em;
+    line-height: 1;
+  }
+
+  /* ——— INTRO stage ——— */
+  .intro {
+    position: fixed; inset: 0; z-index: 40;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--bg);
+    transition: opacity .6s ease;
+  }
+  .intro.done { pointer-events: none; }
+
+  .intro-name {
+    font-size: clamp(42px, 9vw, 140px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    font-weight: 700;
+    will-change: transform, font-family, font-weight;
+    transition: transform 1.2s cubic-bezier(.76,0,.17,1),
+                font-size 1.2s cubic-bezier(.76,0,.17,1);
+  }
+  .intro-name .count {
+    position: absolute;
+    left: 50%; transform: translateX(-50%);
+    bottom: -46px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .22em;
+    color: var(--gray);
+    opacity: 0;
+  }
+  .intro-name.counting .count { opacity: 1; }
+  .intro-name-wrap { position: relative; }
+
+  /* ——— HERO below intro ——— */
+  .page {
+    position: relative; z-index: 2;
+    min-height: 100vh;
+    padding: 80px 36px 48px;
+    display: flex; flex-direction: column; align-items: center;
+    opacity: 0;
+    transition: opacity .9s ease .2s;
+  }
+  .page.shown { opacity: 1; }
+
+  .hero-name {
+    font-family: "Fraunces", serif;
+    font-weight: 900;
+    font-size: clamp(42px, 7vw, 96px);
+    letter-spacing: -0.03em;
+    line-height: .95;
+    text-align: center;
+    margin: 0 0 20px;
+  }
+  .hero-email {
+    font-family: "Special Elite", "Courier Prime", monospace;
+    font-size: clamp(14px, 1.3vw, 17px);
+    color: var(--ink);
+    text-align: center;
+    margin: 0 0 14px;
+    letter-spacing: 0.01em;
+  }
+  .hero-social {
+    display: flex; justify-content: center; gap: 28px;
+    margin-bottom: 14px;
+  }
+  .hero-social a {
+    color: #4a4a48;
+    transition: color .3s ease, transform .3s ease;
+    display: inline-flex;
+  }
+  .hero-social a:hover { color: var(--ink); transform: translateY(-2px); }
+  .hero-social svg { width: 26px; height: 26px; }
+  .hero-nav {
+    display: flex; justify-content: center; gap: 56px;
+    margin-bottom: 0;
+    flex-wrap: wrap;
+  }
+  .hero-nav a {
+    font-family: "Fraunces", serif;
+    font-size: clamp(18px, 2vw, 24px);
+    color: var(--gray);
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: color .3s ease, transform .3s ease;
+    background: none; border: none; padding: 4px 2px;
+  }
+  .hero-nav a:hover { color: var(--ink); }
+  .hero-nav a .arr {
+    display: inline-block;
+    transition: transform .4s cubic-bezier(.76,0,.17,1);
+    font-family: inherit;
+  }
+  .hero-nav a:hover .arr { transform: translateY(4px); }
+  .hero-nav a.active { color: var(--ink); }
+  .hero-nav a.active .arr { transform: rotate(180deg); }
+
+  /* ——— portrait ——— */
+  .portrait {
+    width: clamp(170px, 19vw, 240px);
+    height: clamp(220px, 24vw, 300px);
+    border-radius: 200px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 1px 0 rgba(10,10,10,.15),
+      0 30px 60px -20px rgba(10,10,10,.28),
+      0 80px 120px -40px rgba(10,10,10,.2);
+    margin-bottom: 28px;
+    transform: translateY(24px) scale(.97);
+    opacity: 0;
+    transition: opacity 1s ease .3s, transform 1s cubic-bezier(.2,.8,.2,1) .3s;
+  }
+  .page.shown .portrait { transform: translateY(0) scale(1); opacity: 1; }
+  .portrait img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* staggered entry for nav links & social */
+  .hero-email, .hero-social, .hero-nav a { opacity: 0; transform: translateY(10px); }
+  .page.shown .hero-email { animation: rise .7s cubic-bezier(.2,.8,.2,1) .4s forwards; }
+  .page.shown .hero-social { animation: rise .7s cubic-bezier(.2,.8,.2,1) .55s forwards; }
+  .page.shown .hero-nav a:nth-child(1) { animation: rise .7s cubic-bezier(.2,.8,.2,1) .7s forwards; }
+  .page.shown .hero-nav a:nth-child(2) { animation: rise .7s cubic-bezier(.2,.8,.2,1) .82s forwards; }
+  .page.shown .hero-nav a:nth-child(3) { animation: rise .7s cubic-bezier(.2,.8,.2,1) .94s forwards; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ——— carousel sections ——— */
+  .section {
+    width: 100%;
+    max-width: 1100px;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height .9s cubic-bezier(.76,0,.17,1), opacity .7s ease, margin .7s ease;
+    margin-top: 0;
+  }
+  .section.open {
+    max-height: 8000px;
+    opacity: 1;
+    margin-top: 36px;
+  }
+  .section-inner {
+    border-top: 1px solid var(--line);
+    padding: 32px 4px 8px;
+  }
+  .section h3 {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin: 0 0 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 18px;
+  }
+  .section h3 .rule { flex: 1; height: 1px; background: var(--line); }
+  .section h3 .progress { color: var(--ink); letter-spacing: .22em; font-weight: 700; }
+
+  /* entries stacked list */
+  .carousel {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+    gap: 32px;
+    align-items: start;
+    padding: 0 4px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 36px;
+  }
+  .entry:last-child { border-bottom: none; padding-bottom: 4px; }
+
+  .entry .date {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gray);
+    padding-top: 6px;
+  }
+  .entry .title {
+    font-family: "Fraunces", serif;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.22;
+    margin: 0 0 10px;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .entry .desc {
+    font-family: "Fraunces", serif;
+    font-size: 16px;
+    color: #333;
+    line-height: 1.55;
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+  .entry .tags {
+    margin-top: 12px;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .entry .tag {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--gray);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+  .entry .side {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .14em;
+    color: var(--gray);
+    text-align: right;
+    text-transform: uppercase;
+    line-height: 1.7;
+  }
+  .entry .side a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); }
+  .entry .side a:hover { background: var(--ink); color: var(--bg); }
+
+  .citation {
+    grid-column: 1 / -1;
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gray);
+    letter-spacing: 0.01em;
+    line-height: 1.5;
+    border-left: 2px solid var(--line);
+    padding-left: 14px;
+    margin-top: 8px;
+    max-width: 68ch;
+  }
+  .citation em { font-style: italic; color: #4a4a48; }
+  @media (max-width: 780px) {
+    .entry { grid-template-columns: 1fr; gap: 8px; }
+    .entry .side { text-align: left; }
+  }
+
+  /* ——— footer ——— */
+  footer {
+    margin-top: 120px; padding: 28px 0 10px;
+    width: 100%; max-width: 1100px;
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px; color: var(--gray);
+    letter-spacing: .2em; text-transform: uppercase;
+  }
+
+  @media (max-width: 780px) {
+    .buttons { grid-template-columns: 1fr; }
+    .entry { grid-template-columns: 1fr; gap: 6px; }
+    .entry .side { text-align: left; }
+    .topbar { padding: 16px 20px; }
+    .topbar .meta { display: none; }
+    .page { padding: 110px 20px 60px; }
+  }
+</style>
+</head>
+<body>
+
+
+  <!-- top bar: name after intro -->
+  <div class="topbar" id="topbar">
+    <div class="name" id="topName">Suhaan Thayyil</div>
+  </div>
+
+
+  <!-- INTRO: 75 fonts cycling on the name -->
+  <div class="intro" id="intro">
+    <div class="intro-name-wrap">
+      <div class="intro-name" id="introName">Suhaan Thayyil</div>
+    </div>
+  </div>
+
+  <!-- PAGE -->
+  <main class="page" id="page" aria-hidden="true">
+
+    <div class="hero-email">thayyilsuhaan [at] gmail [dot] com</div>
+
+    <div class="hero-social">
+      <a href="https://github.com/pythonstuff8" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 .5C5.73.5.5 5.73.5 12a11.5 11.5 0 0 0 7.86 10.94c.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.3-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.06.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="portrait">
+      <img src="assets/portrait.png" alt="Suhaan Thayyil" />
+    </div>
+
+    <div class="hero-nav" id="buttons">
+      <a data-target="research" tabindex="0">research <span class="arr">↓</span></a>
+      <a data-target="projects" tabindex="0">projects <span class="arr">↓</span></a>
+      <a data-target="awards"   tabindex="0">awards <span class="arr">↓</span></a>
+    </div>
+
+    <!-- RESEARCH -->
+    <section class="section" id="research">
+      <div class="section-inner">
+        <h3><span>01 · Research</span><span class="rule"></span><span class="progress">2 entries</span></h3>
+
+        <div class="carousel" data-section="research">
+        <div class="entry">
+          <div class="date">Jan 2025 — Present</div>
+          <div>
+            <div class="title">Pathway-based machine learning for breast cancer risk stratification: an interpretable framework validated in two independent cohorts</div>
+            <div class="desc">First author. Trained a survival-prediction model on TCGA gene-expression data and tested it on two outside datasets (SCAN-B and GSE96058) to evaluate generalization. Used pathway-level features, Cox regression, binary classification, and SHAP values to surface the biological pathways most predictive of patient outcomes. Appraised by Dr. Eliezer Van Allen (Dana-Farber / Harvard Medical School).</div>
+            <div class="tags">
+              <span class="tag">Cox regression</span><span class="tag">SHAP</span><span class="tag">TCGA</span><span class="tag">SCAN-B</span><span class="tag">Submitted · Nature Sci. Reports</span>
+            </div>
+          </div>
+          <div class="side">
+            First Author<br>
+            131 Views · 73 Downloads<br>
+            <a href="https://doi.org/10.5281/zenodo.19380122" target="_blank" rel="noopener">Preprint ↗</a>
+          </div>
+          <div class="citation">Thayyil, S., &amp; Nidee, E. · Submitted to <em>Nature Scientific Reports</em> · doi.org/10.5281/zenodo.19380122</div>
+        </div>
+
+        <div class="entry">
+          <div class="date">Dec 2025 — Present</div>
+          <div>
+            <div class="title">Predicting Long COVID Risk with Machine Learning: A Comparison of Four Classifiers and SHAP Explainability on a Large Population Dataset</div>
+            <div class="desc">First author. Analyzed clinical predictors and demographic patterns in Long COVID patients using machine learning to identify which factors are most associated with persistent symptoms. Submitted to the National High School Journal of Science (NHSJS); under peer review.</div>
+            <div class="tags">
+              <span class="tag">Classification</span><span class="tag">SHAP</span><span class="tag">Population Data</span><span class="tag">NHSJS</span>
+            </div>
+          </div>
+          <div class="side">
+            First Author<br>
+            Under Peer Review<br>
+            <a href="https://doi.org/10.5281/zenodo.19041331" target="_blank" rel="noopener">Preprint ↗</a>
+          </div>
+          <div class="citation">Thayyil, S. · Submitted to <em>National High School Journal of Science (NHSJS)</em> · doi.org/10.5281/zenodo.19041331</div>
+        </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="section-inner">
+        <h3><span>02 · Projects</span><span class="rule"></span><span class="progress">8 entries</span></h3>
+
+        <div class="carousel" data-section="projects">
+        <div class="entry">
+          <div class="date">Apr 2026</div>
+          <div>
+            <div class="title">Relay — Real-Time Accessibility Middleware</div>
+            <div class="desc">Cross-platform desktop and mobile overlay translating speech, sound, screen, and gesture into accessible output for deaf and blind users. 6 real-time subsystems, sub-second caption latency.</div>
+            <div class="tags">
+              <span class="tag">Electron</span><span class="tag">Node.js</span><span class="tag">Deepgram Nova-3</span><span class="tag">GPT-4o</span><span class="tag">MediaPipe</span><span class="tag">YAMNet</span>
+            </div>
+          </div>
+          <div class="side">2nd Place · NC State<br>TSA Software Dev '26<br><a href="https://relay-six-topaz.vercel.app" target="_blank" rel="noopener">Site ↗</a></div>
+        </div>
+
+        <div class="entry">
+          <div class="date">Jan 2026</div>
+          <div>
+            <div class="title">Curriculon — AI Education Tool</div>
+            <div class="desc">Multi-agent AI system generating complete curricula (units, lessons, assessments) for AP / IB / college / HS levels. 96.4% alignment accuracy.</div>
+            <div class="tags">
+              <span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">CrewAI</span><span class="tag">ChromaDB</span><span class="tag">Redis</span><span class="tag">SQL</span>
+            </div>
+          </div>
+          <div class="side"><a href="https://curriculonai.com" target="_blank" rel="noopener">curriculonai.com ↗</a></div>
+        </div>
+
+        <div class="entry">
+          <div class="date">Dec 2025</div>
+          <div>
+            <div class="title">Evidence Finder — AI Research Tool</div>
+            <div class="desc">An AI tool that searches the web, pulls relevant evidence, and organizes it for debate and research use.</div>
+            <div class="tags"><span class="tag">Next.js</span><span class="tag">FastAPI</span><span class="tag">LangChain</span><span class="tag">ChromaDB</span></div>
+          </div>
+          <div class="side"><a href="https://evidence-finder-alpha.vercel.app" target="_blank" rel="noopener">Site ↗</a></div>
+        </div>
+
+        <div class="entry">
+          <div class="date">Dec 2025</div>
+          <div>
+            <div class="title">LangChain RAG Assistant</div>
+            <div class="desc">Full-stack AI assistant using RAG so users can ask questions and get sourced answers from their own documents.</div>
+            <div class="tags"><span class="tag">LangChain</span><span class="tag">ChromaDB</span><span class="tag">FastAPI</span><span class="tag">Next.js</span></div>
+          </div>
+          <div class="side"><a href="https://langchain-assistant.vercel.app" target="_blank" rel="noopener">Site ↗</a></div>
+        </div>
+
+        <div class="entry">
+          <div class="date">Nov 2025</div>
+          <div>
+            <div class="title">RecipeSmith — iOS App (App Store)</div>
+            <div class="desc">Published AI recipe app with nutritional analysis, AI-generated food images, and step-by-step cooking instructions.</div>
+            <div class="tags"><span class="tag">Swift</span><span class="tag">OpenAI API</span><span class="tag">App Store</span></div>
+          </div>
+          <div class="side"><a href="https://apps.apple.com/us/app/recipesmith/id6754536820" target="_blank" rel="noopener">App Store ↗</a></div>
+        </div>
+
+        <div class="entry">
+          <div class="date">Dec 2022</div>
+          <div>
+            <div class="title">Multi-Disease CT Scan Detector</div>
+            <div class="desc">CNN trained to detect tuberculosis, COVID-19, and pneumonia from CT scans simultaneously with 80% accuracy.</div>
+            <div class="tags"><span class="tag">TensorFlow</span><span class="tag">CNN</span><span class="tag">Medical Imaging</span></div>
+          </div>
+          <div class="side">80% accuracy<br><a href="https://github.com/pythonstuff8/Covid19" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+
+        <div class="entry">
+          <div class="date">Dec 2022</div>
+          <div>
+            <div class="title">COVID-19 CT Scan Detector</div>
+            <div class="desc">CNN detecting COVID-19 from lung CT scans with 96% accuracy using custom preprocessing and architecture.</div>
+            <div class="tags"><span class="tag">TensorFlow</span><span class="tag">CNN</span></div>
+          </div>
+          <div class="side">96% accuracy<br><a href="https://github.com/pythonstuff8/Covid19" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+
+        <div class="entry">
+          <div class="date">Mar 2022</div>
+          <div>
+            <div class="title">Reinforcement Learning Mario AI</div>
+            <div class="desc">Deep Q-learning agent that teaches itself to play Super Mario Bros by trial and error.</div>
+            <div class="tags"><span class="tag">PyTorch</span><span class="tag">DQN</span><span class="tag">Python</span></div>
+          </div>
+          <div class="side"><a href="https://github.com/pythonstuff8/RLMario" target="_blank" rel="noopener">GitHub ↗</a></div>
+        </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section class="section" id="awards">
+      <div class="section-inner">
+        <h3><span>03 · Awards &amp; Certifications</span><span class="rule"></span><span class="progress">8 entries</span></h3>
+
+        <div class="carousel" data-section="awards">
+        <div class="entry">
+          <div class="date">2026</div>
+          <div>
+            <div class="title">2nd Place, NC State — Software Development (TSA)</div>
+            <div class="desc">State-level placement in the Technology Student Association Software Development category for <em>Relay</em>, a real-time accessibility middleware.</div>
+          </div>
+          <div class="side">TSA NC</div>
+        </div>
+
+        <div class="entry">
+          <div class="date">2026</div>
+          <div>
+            <div class="title">Top 10, NC State — Website Coding &amp; Development (FBLA)</div>
+            <div class="desc">NC State Leadership Conference — Future Business Leaders of America.</div>
+          </div>
+          <div class="side">FBLA NC</div>
+        </div>
+
+        <div class="entry">
+          <div class="date">2026</div>
+          <div>
+            <div class="title">Robotics Create Award — State Qualifying Local Competition</div>
+            <div class="desc">Lead programmer for VEX Robotics Team 16885B: autonomous driving, sensor reading, real-time decision making, telemetry.</div>
+          </div>
+          <div class="side">VEX Robotics</div>
+        </div>
+
+        <div class="entry">
+          <div class="date">2025</div>
+          <div>
+            <div class="title">4th Place — Congressional App Challenge (NC)</div>
+            <div class="desc">Placed 4th in the U.S. Congressional App Challenge (NC district) for <em>RecipeSmith</em>, a published iOS app generating AI recipes with nutritional analysis and food imagery.</div>
+          </div>
+          <div class="side">Congressional App Challenge</div>
+        </div>
+
+        <div class="entry">
+          <div class="date">Dec 2025</div>
+          <div>
+            <div class="title">2nd Place, Rising Stars PF — NSDA Capstone Tournament</div>
+            <div class="desc">5–0 preliminary record with 29 average speaker points in Public Forum debate.</div>
+          </div>
+          <div class="side">NSDA</div>
+        </div>
+
+        <div class="entry">
+          <div class="date">May 2025</div>
+          <div>
+            <div class="title">3rd Place, SC State — Computer Science Principles (BETA Club)</div>
+            <div class="desc">Honor society state-level placement.</div>
+          </div>
+          <div class="side">BETA Club</div>
+        </div>
+
+        <div class="entry">
+          <div class="date">May 2025</div>
+          <div>
+            <div class="title">Academic Excellence in Science</div>
+            <div class="desc">Awarded at Pleasant Knoll Middle School.</div>
+          </div>
+          <div class="side">PKMS</div>
+        </div>
+
+        <div class="entry">
+          <div class="date">Feb 2025 — Feb 2028</div>
+          <div>
+            <div class="title">AWS Certified AI Practitioner</div>
+            <div class="desc">Credential ID: 8757c9af62694d8c9a433c0dbccc20f3</div>
+          </div>
+          <div class="side">Amazon Web Services</div>
+        </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <span>© Suhaan Thayyil · 2026</span>
+      <span>(803) 558 1636</span>
+    </footer>
+  </main>
+
+<script>
+/* ——————————————————————————————————————
+   50-font name intro
+   —————————————————————————————————————— */
+const FONT_POOL = [
+  'Fraunces','Playfair Display','Bodoni Moda','DM Serif Display','Cormorant Garamond',
+  'Abril Fatface','Libre Caslon Display','Italiana','Unna','EB Garamond',
+  'Crimson Pro','Spectral','Lora','Merriweather','Prata',
+  'Cardo','Yeseva One','Cinzel','Marcellus','Bellefair',
+  'Space Grotesk','Archivo Black','Bebas Neue','Oswald','Anton',
+  'Alfa Slab One','Righteous','Bungee',
+  'IBM Plex Mono','JetBrains Mono',
+  'Space Mono','DM Mono','Fira Code','Courier Prime',
+  'Caveat','Pacifico','Dancing Script','Sacramento','Great Vibes',
+  'Shrikhand','Lobster','Kalam','Rozha One',
+  'Tenor Sans','Cormorant SC','Josefin Sans','Raleway','Special Elite',
+  'Syne','Rubik','Cabin','Quicksand','Nunito',
+  'Karla','Poppins','Montserrat','Exo 2','Orbitron',
+  'Audiowide','Zen Dots',
+  'Ultra','Homemade Apple','Indie Flower',
+  'Satisfy','Parisienne','Playball'
+];
+// shuffle (Fisher-Yates) so order changes each load
+const FONTS = FONT_POOL.slice();
+for (let k = FONTS.length - 1; k > 0; k--) {
+  const j = Math.floor(Math.random() * (k + 1));
+  [FONTS[k], FONTS[j]] = [FONTS[j], FONTS[k]];
+}
+
+const intro = document.getElementById('intro');
+const introName = document.getElementById('introName');
+const count = document.getElementById('count');
+const page = document.getElementById('page');
+
+
+// respect user preference
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let i = 0;
+const totalCycles = FONTS.length; // 75
+// Timing: accelerate then slow at end
+// 25% faster than previous timing
+function stepDelay(idx) {
+  if (idx < 6) return 61;
+  if (idx < 18) return 37;
+  if (idx < 55) return 26;
+  if (idx < 70) return 39;
+  return 79;
+}
+
+function cycleOnce() {
+  if (i >= totalCycles) { finishIntro(); return; }
+  const f = FONTS[i];
+  introName.style.fontFamily = `"${f}", serif`;
+  const weights = [400,400,500,700,700,900];
+  introName.style.fontWeight = weights[Math.floor(Math.random()*weights.length)];
+  i++;
+  setTimeout(cycleOnce, stepDelay(i));
+}
+
+function finishIntro() {
+  introName.style.fontFamily = `"Fraunces", serif`;
+  introName.style.fontWeight = 900;
+
+  requestAnimationFrame(() => {
+    introName.style.transform = `scale(.92)`;
+    introName.style.opacity = '0';
+    introName.style.transition = 'opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1)';
+    setTimeout(() => {
+      intro.style.opacity = '0';
+      intro.classList.add('done');
+      page.classList.add('shown');
+      document.getElementById('topbar').classList.add('shown');
+      page.setAttribute('aria-hidden','false');
+      setTimeout(() => { intro.remove(); }, 700);
+    }, 600);
+  });
+}
+
+if (reduced) {
+  introName.textContent = 'Suhaan Thayyil';
+  finishIntro();
+} else {
+  setTimeout(cycleOnce, 300);
+}
+
+/* ——————————————————————————————————————
+   Section toggles (expand/collapse)
+   —————————————————————————————————————— */
+function openSection(sec) {
+  document.querySelectorAll('.section.open').forEach(s => s.classList.remove('open'));
+  document.querySelectorAll('.hero-nav a.active').forEach(b => b.classList.remove('active'));
+  const sectionEl = document.getElementById(sec);
+  const navLink = document.querySelector(`.hero-nav a[data-target="${sec}"]`);
+  sectionEl.classList.add('open');
+  if (navLink) navLink.classList.add('active');
+  setTimeout(() => {
+    const y = sectionEl.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }, 280);
+}
+
+document.querySelectorAll('.hero-nav a').forEach(btn => {
+  const activate = () => {
+    const id = btn.dataset.target;
+    const section = document.getElementById(id);
+    if (section.classList.contains('open')) {
+      section.classList.remove('open');
+      btn.classList.remove('active');
+    } else {
+      openSection(id);
+    }
+  };
+  btn.addEventListener('click', activate);
+  btn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+});
+</script>
+</body>
+</html>
